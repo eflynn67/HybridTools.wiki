@@ -1,6 +1,8 @@
 ## Gravitational Wave Hybrid Tools
 
-Here we provide a complete toolkit for constructing and characterizing hybrid gravitational waves using SXS and PyCBC formats. Match and characterization calculations are based on maximizing an overlap integral over time and phase. Python multiprocessing is compatible with hybrid2.py and hybridChar.py scripts. Numpy and Scipy are assumed to be installed.
+Here we provide a preliminary toolkit for constructing and characterizing hybrid gravitational waves using SXS and PyCBC formats. Match and characterization calculations are based on maximizing an overlap integral over time and phase. Python multiprocessing is compatible with hybrid2.py and hybridChar.py scripts. Numpy and Scipy are assumed to be installed.
+
+Note: HybridTools currently only work on the ORCA cluster at CSU Fullerton. No ports to other machines have been seriously considered yet.
 
 #### PyCBC
 
