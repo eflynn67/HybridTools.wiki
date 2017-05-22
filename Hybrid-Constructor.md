@@ -16,7 +16,7 @@ For data imports, this script only takes advantage of the get_td_waveform from P
     num_hc = data[0][0][:,2][100:]*h_conversion
     num_t = data[0][0][:,0][100:]*t_conversion
 
-Typically the SXS-type waveforms have variable sample rates while PyCBC rates are fixed. Both sample rates must be consistent with each other so we need to interpolate the numerical data. Linear interpolation is a quick and easy way to do this. Other interpolation methods can be used at the cost of more computation time. For more technical information on interpolation see Scipy's documentation [[here|https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.interp1d.html#scipy.interpolate.interp1d]].
+Typical SXS-type waveforms have variable sample rates while PyCBC rates are fixed. Both sample rates must be consistent with each other so we need to interpolate the numerical data. Linear interpolation is a quick and easy way to do this. Other interpolation methods can be used at the cost of more computation time. For more technical information on interpolation see Scipy's documentation [[here|https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.interp1d.html#scipy.interpolate.interp1d]].
     
     interpo_hp = sci.interpolate.interp1d(num_t,num_hp, kind = 'linear')
     interpo_hc = sci.interpolate.interp1d(num_t,num_hc, kind = 'linear')
