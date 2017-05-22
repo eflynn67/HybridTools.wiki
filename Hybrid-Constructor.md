@@ -2,7 +2,15 @@
 
 Hybrid 2 is a basic hybrid constructor with no characterization options. Can output in NINJA units and currently only outputs hybrids in .txt file format.   
 ### def match()
-This is just a combined hybrid and match function that operates the same as match() and hybridize() found in [[hybridmodules.py|https://github.com/eflynn67/HybridTools/wiki/Hybrid-Modules]]
+This is just a combined hybrid and match function that operates the same as match() and hybridize() found in [[hybridmodules.py|https://github.com/eflynn67/HybridTools/wiki/Hybrid-Modules]]. The arguments for match() are the following:
+
+    h1 = wave data in the form (time,hp+jhc)
+    h2 = wave data in the form (time,hp+jhc)
+    i = initial position for the match window (i.e. beginning index number for either h1 or h2 data sets that will contribute to the match)
+    f = final position for the match window 
+    bulid = 0 or 1. 0 does a simple match while 1 constructs and writes to .txt a full hybrid wave
+    M = matching window length.
+
 ### Importing Data
 For data imports, this script only takes advantage of the get_td_waveform from PyCBC and an h5 script to read in numerical data. 
     
@@ -23,4 +31,11 @@ Typical SXS-type waveforms have variable sample rates while PyCBC rates are fixe
     num_ts = np.arange(num_t[0],num_t[-1],delta_t)
     new_num_hp = interpo_hp(num_ts)
     new_num_hc = interpo_hc(num_ts)
- 
+
+After the waveforms have been generated, def match() 
+   
+    match_i = np.floor((num_ts[0])/delta_t)
+    match_f = np.floor((.3 - num_ts[0])/delta_t)
+    hybrid = match(PN_wave,num_wave,match_i,match_f,1,200)
+    
+Here hybrid returns a multi-dimensional array of the form (hybrid,np.max(norm_z),phi,h2_tc,h2_phase_shift)
