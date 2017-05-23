@@ -89,4 +89,28 @@ This matches and hybridizes h1 and h2 using a Hann window of length 200 by defau
                7. M: matching window length. Default is 200.
     Returns: tuple (hybrid_t, hybrid_hp, hybrid_hc)
     tuple containing the hybridized polarizations and the corresponding times series
+
+### SI units to NINJA Units 
+This just converts time and amplitude data from SI units to NINJA units 
+
+####  SItoNinjaTime(x):
+Time conversion: a*M * G/c^3 where M is in solar masses where a is some integer
+   
+    Parameters: 
+               1. h1: Numpy array containing complex waveform hp1 + j*hc1
+    Returns: Numpy array 
+    Time array in NINJA units
+
+####  SItoNinjah(h):
+Amp conversion: 1M = (1 megaparsec) * c^3/G in solar masses (r is in terms of solar masses)
+The h_conversion is of the form M_tot/1mpc
+  
+    Parameters: 
+               1. h1: Numpy array containing complex waveform hp1 + j*hc1
+    Returns: Numpy array 
+    Time array in NINJA units
+
+### match_bpfil(h1,h2,order,sample_rate,cutoff)
+
+
 	
