@@ -110,7 +110,18 @@ The h_conversion is of the form M_tot/1mpc
     Returns: Numpy array 
     Time array in NINJA units
 
-### match_bpfil(h1,h2,order,sample_rate,cutoff)
+### Filters match_bpfil, match_lpfil, match_hpfil (h1,h2,order,sample_rate,cutoff)
+All filters have the same parameters 
+
+    Parameters: 
+               1. h1: Numpy array containing complex waveform hp1 + j*hc1
+               2. h2: Numpy array containing complex waveform hp2 + j*hc2
+               3. sample_rate: scalar
+               4. cutoff: scalar, frequency cutoff for lp and hp
+               5. cutoff (bp only): scalar, sets cutoff for a symmetric bandpass filter centered at a default 250 Hz  
+    Returns: np.array  
+    Returns a filtered gravitational wave
+    
 
 
 	
