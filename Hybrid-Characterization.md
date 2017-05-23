@@ -50,7 +50,7 @@ With these parameters, any waveform in the PyCBC library can be generated; just 
 		    except Exception:
 			    print 'Outside Model Calculations  for: ' + val
 			    pass
-A list with each entry of the form (index number, val (name of model (string)),(time,PN_wave)) is returned.
+A list with each entry of the form (index number, val (name of model (string)),((time,PN_wave)) is returned.
 
 Each PN_model is then separated into an index list called PN_index and a corresponding data array PN_all_waves. The index numbers in PN_index correspond to the model stored in PN_all_waves.
 
