@@ -8,4 +8,4 @@ SXS hdf5, PyCBC TimeSeries/FrequencySeries, and .txt formats are supported
 
 ### Writing 
 
-Currently data is written as a .txt file. Future Work: Add ability to write to hdf5 and PyCBC TimeSeries/FrequencySeries formats.
+Currently data is written as a .txt file. **Future Work**: Add ability to write to hdf5 and PyCBC TimeSeries/FrequencySeries formats.
