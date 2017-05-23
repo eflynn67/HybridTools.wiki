@@ -29,7 +29,7 @@ These are very similar to the functions found in PyCBC. Only difference is both 
 	   
 **Returns**: Numpy array of the gravitational wave phase 
 #### m_frequency_from_polarizations(hp,hc,delta_t):
-Parameters:  
+    Parameters:  
                1. hp: numpy array containing the plus polarization of the gravitational waveform
                2. hc: numpy array containing the cross polarization of the gravitational waveform
 	       3. delta_t: numpy array containing sample times
