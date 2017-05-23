@@ -66,6 +66,36 @@ PN_all_waves has the form ((time1,PN_wave1),(time2,PN_wave2),...).
 
 ### Numerical Resolution and Extrapolation Order
 
+    num_levs  = glob.glob('Insert Simulation Directory Here /Lev*/rhOverM_Asymptotic_GeometricUnits.h5')
+    add_num_levs = [x + '/Extrapolated_N3.dir/Y_l2_m2.dat' for x in num_levs]
+    index_lev = np.arange(len(num_levs))
+    all_levs = []
+    ### data has a different lev in its entries.each lev has extrapolatedN4.dir.extrapolatedN4.dir has each harmonic each 
+    lev has t,hp,hc.
+    ### iterate over number of entries in data.  
+    def formatNum(i):
+	    data_raw = H5Graph.importH5Data([add_num_levs[i]])
+	    data = H5Graph.formatData(data_raw)
+	num_hp = data[0][0][:,1][550:]*h_conversion
+	num_hc = data[0][0][:,2][550:]*h_conversion
+	num_t = data[0][0][:,0][550:]*t_conversion
+	interpo_hp = sci.interpolate.interp1d(num_t,num_hp, kind = 'linear')
+	interpo_hc = sci.interpolate.interp1d(num_t,num_hc, kind = 'linear')
+##### interpolate the numerical hp and hc with PN timeseries
+	num_ts = np.arange(num_t[0],num_t[-1],delta_t)
+	#num_t_zeros = np.concatenate((num_ts,np.zeros(np.absolute(len(PN_tc)-len(num_t)))),axis = 0)
+	new_num_hp = interpo_hp(num_ts)
+	new_num_hc = interpo_hc(num_ts)
+#### Cast waves into complex form and take fft of num_wave
+	num_wave = (new_num_hp - new_num_hc*1j)
+	return('Lev'+ str(i),num_ts,num_wave)
+
+for i in index_lev:
+	all_levs.append(formatNum(i))
+
+for i,val in enumerate(all_levs):
+        num_ts = all_levs[i][1]
+
 ### Upper and Lower Time and Frequency Bounds
 
 ### Combinations of these
