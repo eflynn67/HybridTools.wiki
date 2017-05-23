@@ -63,7 +63,7 @@ Each PN_model is then appended to a larger array called PN_all_wave
 	    PN_all_waves.append(PN_models[i][2])
     PN_all_waves = np.array(PN_all_waves) 
 
-Each PN_all_waves entry contains an array containing arrays with (time,PN_wave) with the PN-wave in complex form.
+PN_all_waves has the form ((time1,PN_wave1),(time2,PN_wave2),...).
 
 ### Numerical Resolution and Extrapolation Order
 
