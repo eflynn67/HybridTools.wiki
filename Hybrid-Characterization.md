@@ -89,6 +89,7 @@ Each numerical wave needs to be formatted and interpolated. formatNum() is an it
     #### Cast waves into complex form
 	num_wave = (new_num_hp - new_num_hc*1j)
 	return('Lev'+ str(i),num_ts,num_wave)
+
     Returns: a tuple containing (string,np.array,np.array)
     a tuple containing ('Lev*', time array, numerical wave in complex form)  
 
