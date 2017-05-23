@@ -1,4 +1,4 @@
-This is a small script that calculates differences between two hybrids considering the extrapolation order and numerical resolution they were made with. The format presented here is sufficiently general to calculate differences between arbitrary arrays. Using the glob function, each extrapolation and resolution directory string is imported.
+This is a small script that calculates differences between two hybrids considering the extrapolation order and numerical resolution they were made with. The format presented here is sufficiently general to calculate differences between arbitrary arrays. Using the glob function, multiple data sets can be imported. In this case, extrapolation and resolution directory strings are imported.
 
     N2_dirs = glob.glob('InsertDataDirectoryhere/dataname')
     N3_dirs = glob.glob('InsertDataDirectoryhere/dataname')
@@ -19,4 +19,4 @@ All possible differences between extrapolation order are calculated with varying
 	    diff_N2_N4.append(np.abs(np.subtract(N2_y[i],N4_y[i])))
 	    diff_N3_N4.append(np.abs(np.subtract(N3_y[i],N4_y[i])))
 
-The rest just plots everything
+Plots are generated at the very end as shown in the [[code|https://github.com/eflynn67/HybridTools/blob/master/order_diff.py]] 
