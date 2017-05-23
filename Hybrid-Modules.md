@@ -1,5 +1,5 @@
 ## hybridmodules.py Documentation
-Documentation of the modules needed for all hybridization needs.
+Below are all the of the modules used in the hybrid_Charv2.py and hybrid2.py scripts. Here we provide a basic overview of what each module does. 
 
 ### getPN('name',m1,m2,f_low,distance,delta_t,sAx,sAy,sAz,sBx,sBy,sBz,inclination)
 This is just a more compact version of the PyCBC [[get_td_waveform|https://ligo-cbc.github.io/pycbc/latest/html/pycbc.waveform.html?highlight=get%20td%20waveform#pycbc.waveform.waveform.get_td_waveform]] returning a 2-2 mode time series.
