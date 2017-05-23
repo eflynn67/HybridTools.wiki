@@ -1,20 +1,61 @@
 ## hybridChar_v2.py User Guide
 
-This script is capable of characterizing a hybrid gravitational wave with repect to the following parameters
-1. Numerical Resolution
-2. Numerical Extrapolation Order
+This script is capable of characterizing a hybrid gravitational wave with respect to the following parameters
+1. Different approximation models found in the PyCBC library. 
+2. Numerical Resolution and Extrapolation Order
 3. Upper and lower bounds in time and frequency domains for both numerical and other approximates
-4. Different approximation models found in the PyCBC library. 
 
 Here we show how to use hybridChar_v2.py script to perform a characterization with respect to any combination of these parameters. 
 
-### Numerical Resolution
+### Different PyCBC Models
+ Initial parameters q, m1,m2,f_low, observer distance, inclination, sample_rate, and delta_t must be given a
 
-### Numerical Extrapolation Order
+
+    q = 5.0 ### mass ratio
+    m_1 = 1.4  ### mass 1 
+    m_2 = 7.0  ### mass 2 
+    total_mass = m_1 + m_2  
+    f_low = 70 ### lower frequency bound for PN
+    distance = 1 ### observer distance
+    sample_rate = 4096*10 
+    delta_t = 1.0/sample_rate
+    sAx = 0.0  #### spins in x,y,z direction for m1 (A) and m2 (B)
+    sAy = 0.0
+    sAz = 0.0
+    sBx = 0.0
+    sBy = 0.0
+    sBz = -0.9
+    inclination = 0.0 ### angle from the z-axis orthogonal to orbital plane
+
+With these parameters any waveform in the PyCBC Library can be generated; just input the names of the desired approximate in the PN_names array shown below. One can also use td_approximants() to request all waveforms. In this case the NR_hdf5_pycbc, NR_hdf5pycbc_sxs, PhenSpinTaylor, PhenSpinTaylorRD, and SpinDominatedWf waves will be ignored since they don't work at the moment. td waveforms are generated using the [[getPN()|https://github.com/eflynn67/HybridTools/wiki/Hybrid-Modules-(Technical)]] function which returns a formatted tuple of the form (shift_times,hp+jhc).
+
+    PN_names = ['Model1','Model2',...]
+    PN_models = []
+    ## getPN returns (shift_times,new_hp,new_hc) new meaning the 2-2 spherical harmonic is divided out 
+    for i,val in enumerate(PN_names): 
+	    if val == 'NR_hdf5_pycbc':
+		    pass
+	    elif val == 'NR_hdf5_pycbc_sxs':
+		    pass
+	    elif val == 'PhenSpinTaylor':
+                    pass
+	    elif val == 'PhenSpinTaylorRD':
+                    pass
+	    elif val == 'SpinDominatedWf':
+                    pass
+	    else: 
+		    try:		
+			
+    PN_models.append((i,val,getPN(val,m_1,m_2,f_low,distance,delta_t,sAx,sAy,sAz,sBx,sBy,sBy,inclination)))
+		    except Exception:
+			    print 'Outside Model Calculations  for: ' + val
+			    pass
+
+Each PN_model output is a tuple. Within each tuple we have (index number,val (name of model (string)),(time,PN_wave)) so PN_model is of the form PN_model[i][j]
+
+### Numerical Resolution and Extrapolation Order
 
 ### Upper and Lower Time and Frequency Bounds
-
-### Different PyCBC Waveforms
 
 ### Combinations of these
 
