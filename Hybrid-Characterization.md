@@ -119,7 +119,7 @@ The second iteration j selects the jth numerical time and polarization data and 
                             h2_ts = all_levs[j][1]
 			    h2_fs = m_frequency_from_polarizations(np.real(h2),np.imag(h2),delta_t)	
 
-Within the jth iteration, frequency or time bounds can be set. This is done using 
+Within the jth iteration, frequency or time bounds can be set. This is done using the num_iteration and PN_iteration arrays. These are sets of integers that allows mp.pool to iterate over either a time or frequency series. [[Partial|https://docs.python.org/2/library/functools.html#functools.partial]]] is used to keep all but one argument constant to allow mp.pool to be used. 
 
 			    num_iteration = np.arange(1,len(h2),1)
 			    #PN_iteration = np.arange(len(h2),len(h1),1)
@@ -128,36 +128,35 @@ Within the jth iteration, frequency or time bounds can be set. This is done usin
 			    num_z = p.map(func_num_match,num_iteration)
 			    #PN_z = p.map(func_PNmatch,PN_iteration)
 			    num_z = np.array(num_z)
+
+num_z and PN_z return a list of match values corresponding to a time or frequency bound for given numerical resolution and extrapolation order and PyCBC model. If one wanted to consider a minimum match threshold, best_z and array_z_index can be set to return only match values and indices satisfying the constraint shown below. The indices are then used to fetch teh corresponding frequency series (negative frequencies are removed from the fft).
+
 			    #### for best_z, give a minimum match threshold
-			    #best_z = np.where(num_z>=0.99)
-			    #array_z_index = np.argwhere(num_z>=0.99)
-			    #freq_range = []
-			    #for n in array_z_index:
-        		#	    freq_range.append(h2_fs[n][0])
-
-
+			    best_z = np.where(num_z>=0.99)
+			    array_z_index = np.argwhere(num_z>=0.99)
+			    freq_range = []
+			    for n in array_z_index:
+        			    freq_range.append(h2_fs[n][0])
 			### native way to get rid of negative frequencies after collison argmax
 			    #N_lev_z.append((num_z[:np.argmax(h2_fs)],h2_fs[:np.argmax(h2_fs)]))
 			    #N_lev_freq_range.append((best_z[0],freq_range))
 			    #### 2-d with best match value and corresponding freq value	
 			    #best_z_freq = np.column_stack((best_z[0],freq_range))
-			    path_name_data = 'Data/Hybrids/BBH_SKS_d20_q5_sA_0_0_-0.900_sB_0_0_0/Data/' + PN_models[i][1]  
-			    if not os.path.exists(os.path.dirname(path_name_data)):
-				    try:
-					    os.makedirs(os.path.dirname(path_name_data))
-				    except OSError as exc:  
-					    if exc.errno != errno.EEXIST:
-						    raise
-			    #np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'num_wt_d1_flow70_freqrange.txt',np.transpose([best_z[0][:], freq_range[:]]), delimiter = ' ')
-			    #np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'_num_wt_d1_flow70.txt',np.transpose([num_z[:], small_h2_ts[:]]), delimiter = ' ')
-			    #np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'_num_wf_d1_flow70.txt',np.transpose([num_z[:], small_h2_fs[:]]), delimiter = ' ')
+
+For each ij combination the following is written as a .txt file:
+
+1. match as a function of ith h1 (PyCBC) and jth h2 (numerical) maximum time bound  
+2. match as a function of ith h1 (PyCBC) and jth h2 (numerical) maximum frequency bound
+3. match as function of ith h1 (PyCBC) and jth h2 (numerical) threshold frequency (optional)
+
+			    #np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'num_wt_d1_flow70_freqrange.txt',np.transpose([best_z[0][:], freq_range[:]]), delimiter = ' '
 			    np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'num_wt_d1_flow70Full.txt',np.transpose([num_z[:], h2_ts[1:]]), delimiter = ' ')
 			    #### Note: numerical phase is usually noisey in the beginning. This noise creates a garbage num_z for the first 500 data points or so
 			    np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'num_wf_d1_flow70Full.txt',np.transpose([num_z[:np.argmax(h2_fs)], h2_fs[:np.argmax(h2_fs)]]), delimiter = ' ')
 
-The next section writes writes a hybrid wave as a .txt file for each ij combination of bounds.
+The next section writes writes a hybrid wave as a .txt file for each ij combination and element in num_iteration.
 
-			    path_name_hybrid = 'Data/Hybrids/BBH_SKS_d20_q5_sA_0_0_-0.900_sB_0_0_0/Hybrids2/'+ PN_models[i][1]  
+			    path_name_hybrid = 'Set Hybrid wave output here/'+ PN_models[i][1]  
                             if not os.path.exists(os.path.dirname(path_name_hybrid)):
                                     try:
                                            os.makedirs(os.path.dirname(path_name_hybrid))
@@ -168,6 +167,7 @@ The next section writes writes a hybrid wave as a .txt file for each ij combinat
 				    hybrid = hybridize(h1,h2,h1_ts,h2_ts,0,k,M=300)	
 				    #hybrid_timeseries = (TimeSeries(hybrid[0],delta_t),TimeSeries(hybrid[1],delta_t,),TimeSeries(hybrid[2],delta_t,))
 				    np.savetxt(path_name_hybrid + '_hybrid_N3_lev'+str(j+1)+'_d1_flow70_i'+str(int(k))+'.txt',np.transpose([hybrid[0],hybrid[1],hybrid[2]]), delimiter = ' ')
+
 ### Combinations of these
 
 The current method of characterizing with respect to multiple parameters is crude. Basically just comment in or out the section not needed in the main interpreter.
