@@ -81,20 +81,20 @@ PN_all_waves has the form ((time1,PN_wave1),(time2,PN_wave2),...).
 	num_t = data[0][0][:,0][550:]*t_conversion
 	interpo_hp = sci.interpolate.interp1d(num_t,num_hp, kind = 'linear')
 	interpo_hc = sci.interpolate.interp1d(num_t,num_hc, kind = 'linear')
-##### interpolate the numerical hp and hc with PN timeseries
+    ##### interpolate the numerical hp and hc with PN timeseries
 	num_ts = np.arange(num_t[0],num_t[-1],delta_t)
 	#num_t_zeros = np.concatenate((num_ts,np.zeros(np.absolute(len(PN_tc)-len(num_t)))),axis = 0)
 	new_num_hp = interpo_hp(num_ts)
 	new_num_hc = interpo_hc(num_ts)
-#### Cast waves into complex form and take fft of num_wave
+    #### Cast waves into complex form and take fft of num_wave
 	num_wave = (new_num_hp - new_num_hc*1j)
 	return('Lev'+ str(i),num_ts,num_wave)
 
-for i in index_lev:
-	all_levs.append(formatNum(i))
+    for i in index_lev:
+	    all_levs.append(formatNum(i))
 
-for i,val in enumerate(all_levs):
-        num_ts = all_levs[i][1]
+    for i,val in enumerate(all_levs):
+            num_ts = all_levs[i][1]
 
 ### Upper and Lower Time and Frequency Bounds
 
