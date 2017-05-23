@@ -14,9 +14,9 @@ This is just a more compact version of the PyCBC [[get_td_waveform|https://ligo-
                 7. sAx,sAy,sAz: spin of mass 1 in the x,y,z directions respectively   
                 8. sBx,sBy,sBz: spin of mass 2 in the x,y,z directions respectively  
                 9. inclination: (radians) defined as the angle between the total angular momentum J and the line-of-sight  
-
-**Returns**: tuple (shift_times,PN_wave)  
-returns a tuple containing times starting at 0 and the 2-2 mode.
+     
+     Returns: tuple (shift_times,PN_wave)    
+     Returns a tuple containing times starting at 0 and the 2-2 mode.
 
 
 ### phase_from_polarizations() and frequency_from_polarization() 
@@ -26,12 +26,41 @@ These are very similar to the functions found in PyCBC. Only difference is both 
     Parameters:  
                1. hp: numpy array containing the plus polarization of the gravitational waveform
                2. hc: numpy array containing the cross polarization of the gravitational waveform
-	   
-**Returns**: Numpy array of the gravitational wave phase 
+    Returns: Numpy array of the gravitational wave phase 
 #### m_frequency_from_polarizations(hp,hc,delta_t):
     Parameters:  
                1. hp: numpy array containing the plus polarization of the gravitational waveform
                2. hc: numpy array containing the cross polarization of the gravitational waveform
 	       3. delta_t: numpy array containing sample times
-	   
-**Returns**: numpy array containing the gravitational wave frequency series 
+    Returns: Numpy array containing the gravitational wave frequency series 
+
+### matchfft(h1,h2)
+This is just a simple normalized cross-correlation using fft.
+    
+    Parameters: 
+               1. h1: Numpy array containing complex waveform hp1 + j*hc1
+               2. h2: Numpy array containing complex waveform hp2 + j*hc2
+    Returns: scalar  
+    A number between 0 and 1.
+
+### match_generator_num(h1,h2,initial,f)
+An iterable version of matchfft() for numerical waves.
+
+    Parameters: 
+               1. h1: Numpy array containing complex waveform hp1 + j*hc1
+               2. h2: Numpy array containing complex waveform hp2 + j*hc2
+               3. initial: starting index for h2
+               4. f: ending index for h2
+    Returns: scalar  
+    A number between 0 and 1.
+
+### match_generator_PN(h1,h2,f,delta_t)
+An iterable version of matchfft() for PyCBC waveforms.
+
+    Parameters: 
+               1. h1: Numpy array containing complex waveform hp1 + j*hc1
+               2. h2: Numpy array containing complex waveform hp2 + j*hc2
+               3. f: ending index for h2 (initial position is handled with f_low in getPN())
+               4. delta_t: distance between samples
+    Returns: scalar  
+    A number between 0 and 1.
