@@ -16,11 +16,11 @@ This is just a more compact version of the PyCBC [[get_td_waveform|https://ligo-
                 9. inclination: (radians) defined as the angle between the total angular momentum J and the line-of-sight  
      
      Returns: tuple (shift_times,PN_wave)    
-     Returns a tuple containing times starting at 0 and the 2-2 mode.
+     Returns a tuple containing times starting at 0 and a 2-2 mode polarization.
 
 
 ### phase_from_polarizations() and frequency_from_polarization() 
-These are very similar to the functions found in PyCBC. Only difference is both functions return np.arrays rather than the PyCBC Time series format.
+These are very similar to the functions found in PyCBC. Only difference is both functions return np.arrays rather than arrays in the PyCBC TimeSeries format.
 
 #### m_phase_from_polarizations(hp,hc,remove_start_phase=True)
     Parameters:  
@@ -54,19 +54,18 @@ An iterable version of matchfft() for numerical waves.
     Returns: scalar  
     A number between 0 and 1.
 
-### match_generator_PN(h1,h2,f,delta_t)
+### match_generator_PN(h1,h2,f,delta_t) (Might be Troublesome. Needs Updating)
 An iterable version of matchfft() for PyCBC waveforms.
 
     Parameters: 
                1. h1: Numpy array containing complex waveform hp1 + j*hc1
                2. h2: Numpy array containing complex waveform hp2 + j*hc2
                3. f: ending index for h2 (initial position is handled with f_low in getPN())
-               4. delta_t: distance between samples
     Returns: scalar  
     A number between 0 and 1.
 
 ### corrintegral(h1,h2,initial,f)
-Same thing as matchfft() except in the time domain and takes indices.
+Same thing as matchfft() except in the time domain and iterable.
 
     Parameters: 
                1. h1: Numpy array containing complex waveform hp1 + j*hc1
@@ -111,7 +110,7 @@ The h_conversion is of the form M_tot/1mpc
     Time array in NINJA units
 
 ### Filters match_bpfil, match_lpfil, match_hpfil (h1,h2,order,sample_rate,cutoff)
-All filters have the same parameters 
+All filters have the same parameters. The bandpass filter is centered at 250 Hz by default.  
 
     Parameters: 
                1. h1: Numpy array containing complex waveform hp1 + j*hc1
