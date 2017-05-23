@@ -119,7 +119,7 @@ The second iteration j selects the jth numerical resolution time and polarizatio
                             h2_ts = all_levs[j][1]
 			    h2_fs = m_frequency_from_polarizations(np.real(h2),np.imag(h2),delta_t)	
 
-Within the jth iteration, frequency or time bounds can be set. This is done using the num_iteration and PN_iteration arrays. These are sets of integers that allows mp.pool to iterate over either a time or frequency series. [[Partial|https://docs.python.org/2/library/functools.html#functools.partial]]] is used to keep all but one argument constant to allow mp.pool to be used. For particular frequency/time ranges, the iteration arrays must start and end at the desired places. 
+Within the jth iteration, frequency or time bounds can be set. This is done using the num_iteration and PN_iteration arrays. These are sets of integers that allows mp.pool to iterate over either a time or frequency series. [[Partial|https://docs.python.org/2/library/functools.html#functools.partial]] is used to keep all but one argument constant to allow mp.pool to be used. For particular frequency/time ranges, the iteration arrays must start and end at the desired places. 
 
 			    num_iteration = np.arange(1,len(h2),1)
 			    #PN_iteration = np.arange(len(h2),len(h1),1)
@@ -129,7 +129,7 @@ Within the jth iteration, frequency or time bounds can be set. This is done usin
 			    #PN_z = p.map(func_PNmatch,PN_iteration)
 			    num_z = np.array(num_z)
 
-num_z and PN_z return a list of match values corresponding to a time or frequency bound for given numerical resolution and extrapolation order and PyCBC model. If one wanted to consider a minimum match threshold, best_z and array_z_index can be set to return only match values and indices satisfying the constraint shown below. The indices are then used to fetch the corresponding frequency series (negative frequencies are removed from the fft).
+num_z and PN_z return a list of match values corresponding to a time or frequency bound for given numerical resolution and extrapolation order and PyCBC model. If one wanted to consider a minimum match threshold, best_z and array_z_index can be set to return only match values and indices satisfying the constraint shown below. The indices to pull the desired frequency values from the full frequency series.
 
 			    #### for best_z, give a minimum match threshold
 			    best_z = np.where(num_z>=0.99)
