@@ -1,10 +1,10 @@
-This is a small script to calculate differences between extrapolation orders across all numerical resolutions. The format presented here is sufficiently general to calculate differences between arbitrary arrays. 
+This is a small script that calculates differences between two hybrids considering the extrapolation order and numerical resolution they were made with. The format presented here is sufficiently general to calculate differences between arbitrary arrays. Using the glob function, each extrapolation and resolution directory string is imported.
 
     N2_dirs = glob.glob('InsertDataDirectoryhere/dataname')
     N3_dirs = glob.glob('InsertDataDirectoryhere/dataname')
     N4_dirs = glob.glob('InsertDataDirectoryhere/dataname')
    
-First a numerical resolution is fixed then the differences in extrapolation order is calculated. In order to perform the subtraction, arrays are padded with zeros at the end of each array.
+All possible differences between extrapolation order are calculated with varying resolution. In order to perform a subtraction, arrays are padded with zeros at the end of each array.
  
     for i,val in enumerate(N2_y):
 	    if len(N2_y[i]) < len(N4_y[i]):
