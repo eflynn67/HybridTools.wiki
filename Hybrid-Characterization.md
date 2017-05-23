@@ -97,58 +97,59 @@ PN_all_waves has the form ((time1,PN_wave1),(time2,PN_wave2),...).
             num_ts = all_levs[i][1]
 
 ### Upper and Lower Time and Frequency Bounds
-or i in itertools.islice(np.arange(0,len(PN_index)),0,len(PN_index)): 
-		h1 = PN_all_waves[i][1]
-		h1_ts = PN_all_waves[i][0]
-		h2_fs = m_frequency_from_polarizations(np.real(h1),np.imag(h1),delta_t)
-		for j in itertools.islice(np.arange(0,len(index_lev)),1,len(index_lev)): 
-			h2 = all_levs[j][2]
-                        h2_ts = all_levs[j][1]
-			h2_fs = m_frequency_from_polarizations(np.real(h2),np.imag(h2),delta_t)	
-			num_iteration = np.arange(1,len(h2),1)
-			#PN_iteration = np.arange(len(h2),len(h1),1)
-			func_num_match = partial(match_generator_num, h1, h2, initial)
-			#func_PNmatch = partial(match_generator_PN,h1,h2, initial)
-			num_z = p.map(func_num_match,num_iteration)
-			#PN_z = p.map(func_PNmatch,PN_iteration)
-			num_z = np.array(num_z)
-			#### for best_z, give a minimum match threshold
-			#best_z = np.where(num_z>=0.99)
-			#array_z_index = np.argwhere(num_z>=0.99)
-			#freq_range = []
-			#for n in array_z_index:
-        		#	freq_range.append(h2_fs[n][0])
+    for i in itertools.islice(np.arange(0,len(PN_index)),0,len(PN_index)): 
+		    h1 = PN_all_waves[i][1]
+		    h1_ts = PN_all_waves[i][0]
+		    h2_fs = m_frequency_from_polarizations(np.real(h1),np.imag(h1),delta_t)
+		    for j in itertools.islice(np.arange(0,len(index_lev)),1,len(index_lev)): 
+			    h2 = all_levs[j][2]
+                            h2_ts = all_levs[j][1]
+			    h2_fs = m_frequency_from_polarizations(np.real(h2),np.imag(h2),delta_t)	
+			    num_iteration = np.arange(1,len(h2),1)
+			    #PN_iteration = np.arange(len(h2),len(h1),1)
+			    func_num_match = partial(match_generator_num, h1, h2, initial)
+			    #func_PNmatch = partial(match_generator_PN,h1,h2, initial)
+			    num_z = p.map(func_num_match,num_iteration)
+			    #PN_z = p.map(func_PNmatch,PN_iteration)
+			    num_z = np.array(num_z)
+			    #### for best_z, give a minimum match threshold
+			    #best_z = np.where(num_z>=0.99)
+			    #array_z_index = np.argwhere(num_z>=0.99)
+			    #freq_range = []
+			    #for n in array_z_index:
+        		#	    freq_range.append(h2_fs[n][0])
 			### native way to get rid of negative frequencies after collison argmax
-			#N_lev_z.append((num_z[:np.argmax(h2_fs)],h2_fs[:np.argmax(h2_fs)]))
-			#N_lev_freq_range.append((best_z[0],freq_range))
-			#### 2-d with best match value and corresponding freq value	
-			#best_z_freq = np.column_stack((best_z[0],freq_range))
-			path_name_data = 'Data/Hybrids/BBH_SKS_d20_q5_sA_0_0_-0.900_sB_0_0_0/Data/' + PN_models[i][1]  
-			if not os.path.exists(os.path.dirname(path_name_data)):
-				try:
-					os.makedirs(os.path.dirname(path_name_data))
-				except OSError as exc:  
-					if exc.errno != errno.EEXIST:
-						raise
-			#np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'num_wt_d1_flow70_freqrange.txt',np.transpose([best_z[0][:], freq_range[:]]), delimiter = ' ')
-			#np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'_num_wt_d1_flow70.txt',np.transpose([num_z[:], small_h2_ts[:]]), delimiter = ' ')
-			#np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'_num_wf_d1_flow70.txt',np.transpose([num_z[:], small_h2_fs[:]]), delimiter = ' ')
-			np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'num_wt_d1_flow70Full.txt',np.transpose([num_z[:], h2_ts[1:]]), delimiter = ' ')
-			#### Note: numerical phase is usually noisey in the beginning. This noise creates a garbage num_z for the first 500 data points or so
-			np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'num_wf_d1_flow70Full.txt',np.transpose([num_z[:np.argmax(h2_fs)], h2_fs[:np.argmax(h2_fs)]]), delimiter = ' ')
-			#### Below writes a hybrid wave using the parameters for each ij combination
-			'''
-			path_name_hybrid = 'Data/Hybrids/BBH_SKS_d20_q5_sA_0_0_-0.900_sB_0_0_0/Hybrids2/'+ PN_models[i][1]  
-                        if not os.path.exists(os.path.dirname(path_name_hybrid)):
-                                try:
-                                        os.makedirs(os.path.dirname(path_name_hybrid))
-                                except OSError as exc:  
-                                       if exc.errno != errno.EEXIST:
-                                                raise
-			for k in num_iteration:
-				hybrid = hybridize(h1,h2,h1_ts,h2_ts,0,k,M=300)	
-				#hybrid_timeseries = (TimeSeries(hybrid[0],delta_t),TimeSeries(hybrid[1],delta_t,),TimeSeries(hybrid[2],delta_t,))
-				np.savetxt(path_name_hybrid + '_hybrid_N3_lev'+str(j+1)+'_d1_flow70_i'+str(int(k))+'.txt',np.transpose([hybrid[0],hybrid[1],hybrid[2]]), delimiter = ' ')
+			    #N_lev_z.append((num_z[:np.argmax(h2_fs)],h2_fs[:np.argmax(h2_fs)]))
+			    #N_lev_freq_range.append((best_z[0],freq_range))
+			    #### 2-d with best match value and corresponding freq value	
+			    #best_z_freq = np.column_stack((best_z[0],freq_range))
+			    path_name_data = 'Data/Hybrids/BBH_SKS_d20_q5_sA_0_0_-0.900_sB_0_0_0/Data/' + PN_models[i][1]  
+			    if not os.path.exists(os.path.dirname(path_name_data)):
+				    try:
+					    os.makedirs(os.path.dirname(path_name_data))
+				    except OSError as exc:  
+					    if exc.errno != errno.EEXIST:
+						    raise
+			    #np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'num_wt_d1_flow70_freqrange.txt',np.transpose([best_z[0][:], freq_range[:]]), delimiter = ' ')
+			    #np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'_num_wt_d1_flow70.txt',np.transpose([num_z[:], small_h2_ts[:]]), delimiter = ' ')
+			    #np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'_num_wf_d1_flow70.txt',np.transpose([num_z[:], small_h2_fs[:]]), delimiter = ' ')
+			    np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'num_wt_d1_flow70Full.txt',np.transpose([num_z[:], h2_ts[1:]]), delimiter = ' ')
+			    #### Note: numerical phase is usually noisey in the beginning. This noise creates a garbage num_z for the first 500 data points or so
+			    np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'num_wf_d1_flow70Full.txt',np.transpose([num_z[:np.argmax(h2_fs)], h2_fs[:np.argmax(h2_fs)]]), delimiter = ' ')
+
+The next section writes writes a hybrid wave as a .txt file for each ij combination of bounds.
+
+			    path_name_hybrid = 'Data/Hybrids/BBH_SKS_d20_q5_sA_0_0_-0.900_sB_0_0_0/Hybrids2/'+ PN_models[i][1]  
+                            if not os.path.exists(os.path.dirname(path_name_hybrid)):
+                                    try:
+                                           os.makedirs(os.path.dirname(path_name_hybrid))
+                                    except OSError as exc:  
+                                           if exc.errno != errno.EEXIST:
+                                                    raise
+			    for k in num_iteration:
+				    hybrid = hybridize(h1,h2,h1_ts,h2_ts,0,k,M=300)	
+				    #hybrid_timeseries = (TimeSeries(hybrid[0],delta_t),TimeSeries(hybrid[1],delta_t,),TimeSeries(hybrid[2],delta_t,))
+				    np.savetxt(path_name_hybrid + '_hybrid_N3_lev'+str(j+1)+'_d1_flow70_i'+str(int(k))+'.txt',np.transpose([hybrid[0],hybrid[1],hybrid[2]]), delimiter = ' ')
 ### Combinations of these
 
 The current method of characterizing with respect to multiple parameters is crude. Basically just comment in or out the section not needed in the main interpreter.
