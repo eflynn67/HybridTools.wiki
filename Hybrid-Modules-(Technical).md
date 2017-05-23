@@ -64,3 +64,29 @@ An iterable version of matchfft() for PyCBC waveforms.
                4. delta_t: distance between samples
     Returns: scalar  
     A number between 0 and 1.
+
+### corrintegral(h1,h2,initial,f)
+Same thing as matchfft() except in the time domain and takes indices.
+
+    Parameters: 
+               1. h1: Numpy array containing complex waveform hp1 + j*hc1
+               2. h2: Numpy array containing complex waveform hp2 + j*hc2
+               3. initial: starting index for h2
+               4. f: ending index for h2
+    Returns: tuple (scalar,scalar)  
+    Gives match between 0 and 1 and the index of max match in the form (match, index)
+
+### hybridize(h1,h2,h1_ts,h2_ts,match_i,match_f,M=200)
+This matches and hybridizes h1 and h2 using a Hann window of length 200 by default.
+
+    Parameters: 
+               1. h1: Numpy array containing complex waveform hp1 + j*hc1
+               2. h2: Numpy array containing complex waveform hp2 + j*hc2
+               3. h1_ts: Numpy array containing the time series for h1
+               4. h2_ts: Numpy array containing the time series for h2
+               5. match_i: starting index for h2
+               6. match_f: ending index for h2
+               7. M: matching window length. Default is 200.
+    Returns: tuple (hybrid_t, hybrid_hp, hybrid_hc)
+    tuple containing the hybridized polarizations and the corresponding times series
+	
