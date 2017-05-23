@@ -1,32 +1,24 @@
 ## hybridmodules.py Documentation
 Documentation of the modules needed for all hybridization needs.
 
-### getPN()
-    def getPN(x,m1,m2,f_low,distance,delta_t,sAx,sAy,sAz,sBx,sBy,sBz,inclination):
-            Sph_Harm = 0.6307831305
-            hp, hc = get_td_waveform(approximant = x, mass1=m1,
-                                                    mass2=m2,
-                                                    f_lower=f_low,
-                                                    distance= distance,
-                                                    delta_t= delta_t,
-                                                    spin1x = sAx,
-                                                    spin1y = sAy,
-                                                    spin1z = sAz,
-                                                    spin2x = sBx,
-                                                    spin2y = sBy,
-                                                    spin2z = sBz,
-                                                    lambda1 = 0,
-                                                    lambda2 = 0,
-                                                    inclination= inclination)
+### getPN('name',m1,m2,f_low,distance,delta_t,sAx,sAy,sAz,sBx,sBy,sBz,inclination)
+This is just a more compact version of the PyCBC [[get_td_waveform|https://ligo-cbc.github.io/pycbc/latest/html/pycbc.waveform.html?highlight=get%20td%20waveform#pycbc.waveform.waveform.get_td_waveform]] returning a 2-2 mode time series.
 
-            new_hp = hp/Sph_Harm
-            new_hc = hc/Sph_Harm
-            PN_wave = new_hp + new_hc*1j
-            times = hp.sample_times
-	    shift_times = times - times[0]
-	    return (shift_times,PN_wave)
+    Parameters: 1. name: String of the approximate  
+                2. m1: mass of object 1  
+                3. m2: mass of object 2  
+                4. f_low: starting frequency   
+                5. distance: observer distance  
+                6. delta_t: time between samples  
+                7. sAx,sAy,sAz: spin of mass 1 in the x,y,z directions respectively   
+                8. sBx,sBy,sBz: spin of mass 2 in the x,y,z directions respectively  
+                9. inclination: (radians) defined as the angle between the total angular momentum J and the line-of-sight  
 
-### Phase from polarization and frequency from polarization 
+**Returns**: tuple (shift_times,PN_wave)  
+returns a tuple containing times starting at 0 and the 2-2 mode.
+
+
+### phase_from_polarizations() and frequency_from_polarization() 
 These are very similar to the functions found in PyCBC. Only difference is both functions return np.arrays rather than the PyCBC Time series format.
 
     def m_phase_from_polarizations(hp,hc,remove_start_phase=True):
