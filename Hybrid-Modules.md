@@ -85,11 +85,13 @@ This matches and hybridizes h1 and h2 using a Hann window of length 200 by defau
                4. h2_ts: Numpy array containing the time series for h2
                5. match_i: starting index for h2
                6. match_f: ending index for h2
-               7. delta_t: time distance between samples. Defaults to 1/4096.0 if nothing is provided
+               7. delta_t: time distance between samples. Defaults to 1/4096.0 if 
+                           nothing is provided
                8. M: matching window length. Default is 200.
-               9. info: option to return a completed hybrid by itself or with extra data
+               9. info: option to return a completed hybrid by itself or with 
+                        extra data
     if info = 0 (default) returns: tuple (hybrid_t, hybrid_hp, hybrid_hc)
-               -tuple containing the hybridized polarizations and the corresponding times series
+               -tuple containing the hybridized polarizations and corresponding times series
     if info = 1: return(np.max(norm_z),w,phi,h2_phase_shift,h2_tc,hybrid,h2_tc[0],hh_freq)
                np.max(norm_z) = match value between 0 and 1
                w = the index number on the h1 timeseries h2 was shifted to     
