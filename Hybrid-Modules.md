@@ -91,12 +91,11 @@ This matches and hybridizes h1 and h2 using a Hann window of length 200 by defau
                9. info: option to return a completed hybrid by itself or with 
                         extra data
     if info = 0 (default) returns: tuple (hybrid_t, hybrid_hp, hybrid_hc)
-               -tuple containing the hybridized polarizations and corresponding times series
     if info = 1: return(np.max(norm_z),w,phi,h2_phase_shift,h2_tc,hybrid,h2_tc[0],hh_freq)
                np.max(norm_z) = match value between 0 and 1
                w = the index number on the h1 timeseries h2 was shifted to     
                phi = phase angle between h1 and h2 at maximum match
-               h2_phase_shift = phase shifted h2 waveform (h2_phase_shift is in complex)
+               h2_phase_shift = phase shifted h2 waveform (in complex form)
                h2_tc = shifted time values for h2
                hybrid = tuple (hybrid_t, hybrid_hp, hybrid_hc)
                h2_tc[0] = beginning time for shift h2
