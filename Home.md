@@ -6,7 +6,7 @@ HybridTools is toolkit for constructing and characterizing hybrid gravitational 
 1) PyCBC version 170902 or lateris assumed
 * Warning: updates to PyCbC may include changes to the get_td_waveform() format for numerical waveforms. This may require changes in the numerical simulation format. 
 2) Python multiprocessing
-3) Chad Galley's RomSpline
+3) Chad Galley's RomSpline found at <https://bitbucket.org/chadgalley/romspline>
 
 #### PyCBC
 
