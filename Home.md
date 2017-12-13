@@ -3,10 +3,11 @@
 HybridTools is toolkit for constructing and characterizing hybrid gravitational waves using SXS and PyCBC formats. Match and characterization calculations are based on an overlap integral maximization over time and phase. Python multiprocessing utilized in hybridChar_numerical.py and hybrid comparison scripts l2_diff.py and ligo_comp.py. 
 
 #### Dependencies
-1) PyCBC version 170902 or lateris assumed
+1) PyCBC version 170902 or later is assumed
 * Warning: updates to PyCbC may include changes to the get_td_waveform() format for numerical waveforms. This may require changes in the numerical simulation format. 
 2) Python multiprocessing
 3) Chad Galley's RomSpline found at <https://bitbucket.org/chadgalley/romspline>
+4) Standard Scipy and Numpy modules
 
 #### PyCBC
 
