@@ -1,11 +1,15 @@
 ## Gravitational Wave Hybrid Tools
 
-Here we provide a preliminary toolkit for constructing and characterizing hybrid gravitational waves using SXS and PyCBC formats. Match and characterization calculations are based on maximizing an overlap integral over time and phase. Python multiprocessing is compatible with hybrid2.py and hybridChar.py scripts. Numpy and Scipy are assumed to be installed.
+HybridTools is toolkit for constructing and characterizing hybrid gravitational waves using SXS and PyCBC formats. Match and characterization calculations are based on an overlap integral maximization over time and phase. Python multiprocessing utilized in hybridChar_numerical.py and hybrid comparison scripts l2_diff.py and ligo_comp.py. 
 
-**Note:** HybridTools currently only work on the ORCA cluster at CSU Fullerton. No ports to other machines have been seriously considered yet.
+#### Dependencies
+1) PyCBC version 170902 or lateris assumed
+... Warning: updates to PyCbC may include changes to the get_td_waveform() format for numerical waveforms. This may require changes in the numerical simulation format. 
+2) Python multiprocessing
+3) Chad Galley's RomSpline
 
 #### PyCBC
 
-PyCBC plays a central role in this framework as it contains methods for the generation of Post-Newtonian and EOB waves as well as a number of tools useful for characterizing hybrid waves. An installation tutorial for PyCBC can be found at
+PyCBC plays a central role in this framework as it contains methods for the generation of Post-Newtonian and EOB waveforms as well as a number of tools useful for building and characterizing hybrid waves. An installation tutorial for PyCBC can be found at
 
 <https://ligo-cbc.github.io/pycbc/latest/html/install.html>
