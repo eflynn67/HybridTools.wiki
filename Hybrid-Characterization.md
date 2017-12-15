@@ -1,17 +1,15 @@
-## hybridChar_v2.py User Guide
+## hybridChar_numerical.py User Guide
 
 This script is capable of characterizing a hybrid gravitational wave with respect to the following parameters
 1. Different approximation models found in the PyCBC library. 
 2. Numerical Resolution and Extrapolation Order
 3. Upper and lower bounds in time and frequency domains for both numerical and other approximates
 
-Here we show how to use hybridChar_v2.py script to perform a characterization with respect to any combination of these parameters. 
+Here we give an overview of hybridChar_numerical.py and how to use it to perform a characterization with respect to any combination of these parameters. 
 
 ### Different PyCBC Models
- Initial parameters q, m1,m2,f_low, observer distance, inclination, sample_rate, and delta_t must be given. An example is shown below.
+ If one is interested in comparisons involving PyCBC models, initial parameters  m1,m2,f_low, observer distance, inclination, sample_rate, and delta_t must be given. An example is shown below.
 
-
-    q = 5.0 ### mass ratio
     m_1 = 1.4  ### mass 1 
     m_2 = 7.0  ### mass 2 
     total_mass = m_1 + m_2  
