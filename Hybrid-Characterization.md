@@ -7,49 +7,40 @@ This script is capable of characterizing a hybrid gravitational wave with respec
 
 Here we give an overview of hybridChar_numerical.py and how to use it to perform a characterization with respect to any combination of these parameters. 
 
-### Different PyCBC Models
+### What the User Needs to do.
  If one is interested in comparisons involving PyCBC models, initial parameters  m1,m2,f_low, observer distance, inclination, sample_rate, and delta_t must be given. An example is shown below.
 
-    m_1 = 1.4  ### mass 1 
-    m_2 = 7.0  ### mass 2 
-    total_mass = m_1 + m_2  
-    f_low = 70 ### lower frequency bound for PN
-    distance = 1 ### observer distance
-    sample_rate = 4096*10 
-    delta_t = 1.0/sample_rate
-    sAx = 0.0  #### spins in x,y,z direction for m1 (A) and m2 (B)
-    sAy = 0.0
-    sAz = 0.0
-    sBx = 0.0
-    sBy = 0.0
-    sBz = -0.9
-    inclination = 0.0 ### angle from the z-axis orthogonal to orbital plane
 
 With these parameters, any waveform in the PyCBC library can be generated; just input the names of the desired approximate in the PN_names array shown below. One can also use td_approximants() to request all waveforms. In this case the NR_hdf5_pycbc, NR_hdf5pycbc_sxs, PhenSpinTaylor, PhenSpinTaylorRD, and SpinDominatedWf waves will be ignored since they don't work at the moment. td waveforms are generated using the [[getPN()|https://github.com/eflynn67/HybridTools/wiki/Hybrid-Modules-(Technical)]] function which returns a formatted tuple of the form (shift_times,hp+jhc).
 
-    PN_names = ['Model1','Model2',...]
-    PN_models = []
-    ## getPN returns (shift_times,new_hp,new_hc) new meaning the 2-2 spherical harmonic is divided out 
-    for i,val in enumerate(PN_names): 
-	    if val == 'NR_hdf5_pycbc':
-		    pass
-	    elif val == 'NR_hdf5_pycbc_sxs':
-		    pass
-	    elif val == 'PhenSpinTaylor':
-                    pass
-	    elif val == 'PhenSpinTaylorRD':
-                    pass
-	    elif val == 'SpinDominatedWf':
-                    pass
-	    else: 
-		    try:		
-			
-    PN_models.append((i,val,getPN(val,m_1,m_2,f_low,distance,delta_t,sAx,sAy,sAz,sBx,sBy,sBy,inclination)))
-		    except Exception:
-			    print 'Outside Model Calculations  for: ' + val
-			    pass
-PN_models is a list of the form (index number, val (name of model (string)),(time,PN_wave)).
 
+    PN_names = ['TaylorT2','TaylorT4']
+    sim_paths = ['../Simulations/BNS/Haas/Haas_Reformat_rh_CceR2090_l2_m2.h5'] 
+    lambda_initial = wave_read.attrs['lambda1']
+    lambda_final = wave_read.attrs['lambda2']
+    delta_tidal = 1.0
+    tidal_range = np.arange(lambda_initial,lambda_final+1,delta_tidal)
+    ip1 = 0
+    match_i = 0
+    final_start_index = 600
+    delta_start_index = 50
+    starting_index = np.arange(0,final_start_index,delta_start_index)
+    type = 'BNS'
+
+    
+    ### PN params
+    ### Note: REMEMBER TO PICK A MASS under the __main__
+    sim_name = 'Haas'
+    f_low = 80 ### lower frequency bound for hybrid characteristics 
+    f_low_long = 30 #### lower frequency for best hybrid
+    distance = 1.0 ### in Mpcs
+    inclination = 0
+
+    
+    #### Hybrid Params
+    match_lower = 0.95
+    num_hybrids = 100
+    
 Each PN_model is then separated into an index list called PN_index and a corresponding data array PN_all_waves. The index numbers in PN_index correspond to the model stored in PN_all_waves.
 
     PN_index = []
