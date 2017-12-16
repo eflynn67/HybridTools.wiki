@@ -14,88 +14,42 @@ Here we give an overview of hybridChar_numerical.py and how to use it to perform
     PN_names = ['TaylorT2','TaylorT4']
     sim_paths = ['../Simulations/BNS/Haas/Haas_Reformat_rh_CceR2090_l2_m2.h5'] 
     wave_read = h5py.File(sim_paths[0], 'r')
-    lambda_initial = wave_read.attrs['lambda1']
-    lambda_final = wave_read.attrs['lambda2']
+    lambda_initial1 = wave_read.attrs['lambda1']
+    lambda_final1 = wave_read.attrs['lambda1']
+    lambda_initial2 = wave_read.attrs['lambda2']
+    lambda_final2 = wave_read.attrs['lambda2']
     delta_tidal = 1.0
-    tidal_range = np.arange(lambda_initial,lambda_final+1,delta_tidal)
+    tidal_range1 = np.arange(lambda_initial1,lambda_final1+1,delta_tidal)
+    tidal_range2 = np.arange(lambda_initial2,lambda_final2+1,delta_tidal)
     ip1 = 0
     match_i = 0
     final_start_index = 600
     delta_start_index = 50
     starting_index = np.arange(0,final_start_index,delta_start_index)
     type = 'BNS'
-* PN_names must be an array of strings. One can import all waveforms by setting PN_names = td_approximants(). Please note not all models in td_approximants() will work and will cause an error.
-* sim_paths must be an array of strings. glob.glob is typically useful here.
-* lambda_initial and lambda_final are the beginning and ending values for iteration over lambda. If no iteration is wanted, set lambda_initial = lambda_final or tidal_range = [lambda_value]
-* ip1 is the initial starting index number for the PN model. Typically it is kept as ip1 = 0 since the starting frequency can be changed. ip1 just serves as a static variable used throughout the code.
-* match_i is another static variable used for characterization calculations.
-* starting_index is an array containing starting indices for the _numerical_ waveform. This is used for iterating over the beginning time of the numerical waveform. 
-* final_start_index is the final index number for the iteration of the start of the _numerical_ waveform. 
-* delta_star_index is the increment step for the iteration. 
-* type is the simulation type (BNS, BBH, BH-NS, etc) used for hybrid metadata. 
-    
-    ### PN params
-    ### Note: REMEMBER TO PICK A MASS under the __main__
     sim_name = 'Haas'
-    f_low = 80 ### lower frequency bound for hybrid characteristics 
-    f_low_long = 30 #### lower frequency for best hybrid
+    f_low = 80  
+    f_low_long = 30
     distance = 1.0 ### in Mpcs
     inclination = 0
-
-    
-    #### Hybrid Params
     match_lower = 0.95
     num_hybrids = 100
-    
-Each PN_model is then separated into an index list called PN_index and a corresponding data array PN_all_waves. The index numbers in PN_index correspond to the model stored in PN_all_waves.
-
-    PN_index = []
-    for i,val in enumerate(PN_models):
-	    PN_index.append(PN_models[i][0])
-    PN_all_waves = []
-    for i,val in enumerate(PN_models):
-	    PN_all_waves.append(PN_models[i][2])
-    PN_all_waves = np.array(PN_all_waves) 
-
-PN_all_waves is a np.array of the form ((time1,PN_wave1),(time2,PN_wave2),...).
-
-### Numerical Resolution and Extrapolation Order
-Glob is used to grab the directory for each simulation resolution and then the internal h5 path is concatenated onto each string.
-
-    num_levs  = glob.glob('Insert Simulation Directory Here /Lev*/rhOverM_Asymptotic_GeometricUnits.h5')
-    add_num_levs = [x + '/Extrapolated_N3.dir/Y_l2_m2.dat' for x in num_levs]
-    index_lev = np.arange(len(num_levs))
-   
-
-Each numerical wave needs to be formatted and interpolated. formatNum() is an iterable function which will take all the strings from add_num_levs and import each wave, convert them to SI units, interpolate them, then put them into complex form hp - j*hc. It's only parameter here is the integer length of add_num_levs.
-
-    def formatNum(i):
-	    data_raw = H5Graph.importH5Data([add_num_levs[i]])
-	    data = H5Graph.formatData(data_raw)
-	num_hp = data[0][0][:,1][550:]*h_conversion
-	num_hc = data[0][0][:,2][550:]*h_conversion
-	num_t = data[0][0][:,0][550:]*t_conversion
-	interpo_hp = sci.interpolate.interp1d(num_t,num_hp, kind = 'linear')
-	interpo_hc = sci.interpolate.interp1d(num_t,num_hc, kind = 'linear')
-    ##### interpolate the numerical hp and hc with PN timeseries
-	num_ts = np.arange(num_t[0],num_t[-1],delta_t)
-	new_num_hp = interpo_hp(num_ts)
-	new_num_hc = interpo_hc(num_ts)
-    #### Cast waves into complex form
-	num_wave = (new_num_hp - new_num_hc*1j)
-	return('Lev'+ str(i),num_ts,num_wave)
-
-    Returns: a tuple containing (string,np.array,np.array)
-    a tuple containing ('Lev*', time array, numerical wave in complex form)  
-
-Each tuple is then concatenated into a list called all_levs
-
-    all_levs = []
-    for i in index_lev:
-	    all_levs.append(formatNum(i))
-
-    for i,val in enumerate(all_levs):
-            num_ts = all_levs[i][1]
+* **PN_names**: must be an array of strings. One can import all waveforms by setting PN_names = td_approximants(). Please note not all models in td_approximants() will work and will cause an error.
+* **sim_paths**: must be an array of strings. glob.glob is typically useful here.
+* **lambda_initial** and **lambda_final**: are the beginning and ending values for iteration over lambda for PN. If no iteration is wanted, set lambda_initial = lambda_final
+* **ip1**: is the initial starting index number for the PN model. Typically it is kept as ip1 = 0 since the starting frequency can be changed. ip1 just serves as a static variable used throughout the code.
+* **match_i**: is another static variable used for characterization calculations.
+* **starting_index**: is an array containing starting indices for the _numerical_ waveform. This is used for iterating over the beginning time of the numerical waveform. 
+* **final_start_index**: is the final index number for the iteration of the start of the _numerical_ waveform. 
+* **delta_star_index**: is the increment step for the iteration. 
+* **type**: The simulation type (BNS, BBH, BH-NS, etc) used for hybrid metadata. 
+* **sim_name*: Name of the simulation used for hybrid metadata.  
+* **f_low**: lower frequency for PN model
+* **f_long_low**: lower frequency for the construction of a long hybrid.
+* **distance**: Observer distance in Mpcs
+* **inclination**: angle from the central axis of the inspiral.
+* **match_lower**: lower match threshold for constructing hybrids.
+* **num_hybrids**: the number of short hybrids to write to h5.
 
 ### Upper and Lower Time and Frequency Bounds
 
