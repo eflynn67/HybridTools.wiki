@@ -9,10 +9,11 @@ Here we give an overview of hybridChar_numerical.py and how to use it to perform
 ### What the User Needs to do.
 
 #### Hybrids and Comparisons between Analytic and Numerical Simulations
- If one is interested in analytic and numerical comparisons, initial masses, spins, and tidal coefficients must be set by the simulation. Here is a list of parameters that must be manually set before the script can run.
+ If one is interested in analytic and numerical comparisons, initial masses, spins, and tidal coefficients must be set by the simulation. Here is a list of parameters that must be manually set before the script can run with example settings filled in.
 
     PN_names = ['TaylorT2','TaylorT4']
     sim_paths = ['../Simulations/BNS/Haas/Haas_Reformat_rh_CceR2090_l2_m2.h5'] 
+    wave_read = h5py.File(sim_paths[0], 'r')
     lambda_initial = wave_read.attrs['lambda1']
     lambda_final = wave_read.attrs['lambda2']
     delta_tidal = 1.0
@@ -23,7 +24,15 @@ Here we give an overview of hybridChar_numerical.py and how to use it to perform
     delta_start_index = 50
     starting_index = np.arange(0,final_start_index,delta_start_index)
     type = 'BNS'
-* PN_names must be an array of strings, 
+* PN_names must be an array of strings. One can import all waveforms by setting PN_names = td_approximants(). Please note not all models in td_approximants() will work and will cause an error.
+*sim_paths must be an array of strings. glob.glob is typically useful here.
+*lambda_initial and lambda_final are the beginning and ending values for iteration over lambda. If no iteration is wanted, set lambda_initial = lambda_final or tidal_range = [lambda_value]
+*ip1 is the initial starting index number for the PN model. Typically it is kept as ip1 = 0 since the starting frequency can be changed. ip1 just serves as a static variable used throughout the code.
+*match_i is another static variable used for characterization calculations.
+* starting_index is an array containing starting indices for the _numerical_ waveform. This is used for iterating over the beginning time of the numerical waveform. 
+* final_start_index is the final index number for the iteration of the start of the _numerical_ waveform. 
+* delta_star_index is the increment step for the iteration. 
+* type is the simulation type (BNS, BBH, BH-NS, etc) used for hybrid metadata. 
     
     ### PN params
     ### Note: REMEMBER TO PICK A MASS under the __main__
