@@ -1,18 +1,15 @@
 ## hybridChar_numerical.py User Guide
-
-This script is capable of characterizing a hybrid gravitational wave with respect to the following parameters
-1. Different approximation models found in the PyCBC library. 
+This script imports both a family of PN's from LALsim using PyCBC and a family of numerical simulation from a directory. Hybrid characterizations or waveform comparisons are done with respect to the following parameters
+1. Different analytic models (EOB and PN) from PyCBC library. 
 2. Numerical Resolution and Extrapolation Order
 3. Upper and lower bounds in time and frequency domains for both numerical and other approximates
 
-Here we give an overview of hybridChar_numerical.py and how to use it to perform a characterization with respect to any combination of these parameters. 
+Here we give an overview of hybridChar_numerical.py and how to use it to perform a characterization or comparison with respect to any combination of these parameters. 
 
 ### What the User Needs to do.
- If one is interested in comparisons involving PyCBC models, initial parameters  m1,m2,f_low, observer distance, inclination, sample_rate, and delta_t must be given. An example is shown below.
 
-
-With these parameters, any waveform in the PyCBC library can be generated; just input the names of the desired approximate in the PN_names array shown below. One can also use td_approximants() to request all waveforms. In this case the NR_hdf5_pycbc, NR_hdf5pycbc_sxs, PhenSpinTaylor, PhenSpinTaylorRD, and SpinDominatedWf waves will be ignored since they don't work at the moment. td waveforms are generated using the [[getPN()|https://github.com/eflynn67/HybridTools/wiki/Hybrid-Modules-(Technical)]] function which returns a formatted tuple of the form (shift_times,hp+jhc).
-
+#### Hybrids and Comparisons between Analytic and Numerical Simulations
+ If one is interested in analytic and numerical comparisons, initial masses, spins, and tidal coefficients must be set by the simulation. Here is a list of parameters that must be manually set before the script can run.
 
     PN_names = ['TaylorT2','TaylorT4']
     sim_paths = ['../Simulations/BNS/Haas/Haas_Reformat_rh_CceR2090_l2_m2.h5'] 
@@ -26,7 +23,7 @@ With these parameters, any waveform in the PyCBC library can be generated; just 
     delta_start_index = 50
     starting_index = np.arange(0,final_start_index,delta_start_index)
     type = 'BNS'
-
+* PN_names must be an array of strings, 
     
     ### PN params
     ### Note: REMEMBER TO PICK A MASS under the __main__
