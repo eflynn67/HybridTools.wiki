@@ -34,6 +34,7 @@ Here we give an overview of hybridChar_numerical.py and how to use it to perform
     inclination = 0
     match_lower = 0.95
     num_hybrids = 100
+
 * **PN_names**: must be an array of strings. One can import all waveforms by setting PN_names = td_approximants(). Please note not all models in td_approximants() will work and will cause an error.
 * **sim_paths**: must be an array of strings. glob.glob is typically useful here.
 * **lambda_initial** and **lambda_final**: are the beginning and ending values for iteration over lambda for PN. If no iteration is wanted, set lambda_initial = lambda_final
