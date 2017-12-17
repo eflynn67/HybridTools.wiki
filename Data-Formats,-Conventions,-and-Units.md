@@ -6,7 +6,8 @@ Geometric rhOverM polarization data and tOverM time data are converted to SI uni
 HybridTools requires all numerical data to be in format = 1 or format = 2 used by the SXS collaboration. For more details refer to <https://arxiv.org/abs/1703.01076> and <https://arxiv.org/abs/0709.0093v3>
 
 ### Hybrid Waveform Formats
-Currently all hybrids are written to an h5 using the numerical injection format found at <https://arxiv.org/abs/1703.01076> . Here we use Format = 1 with the addition of a few pieces of metadata. Below is a complete list of metadata currently being written to all hybrid h5 files. This is subject to change as this convention is tentative at the moment:
+Currently all hybrids are written to an h5 using the numerical injection format in Schmidt et al.
+<https://arxiv.org/abs/1703.01076> . Here we use Format = 1 with the addition of a few pieces of metadata. Below is a complete list of metadata currently being written to all hybrid h5 files. This is subject to change as this convention is tentative at the moment:
 
     - Group that made the hybrid
     - Format Number (currently format =1)
