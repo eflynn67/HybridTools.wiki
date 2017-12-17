@@ -15,16 +15,16 @@ Currently all hybrids are written using format = 1 with the addition of a few pi
     - EOS (if applicable)
     - Lmax = 2 (maximum l value of the spherical harmonics)
     - eta
-    - lower frequency at 1 Msun
-    - spins
+    - Lower frequency at 1 Msun
+    - Spins
     - LNhat (angular momentum vector)
     - nhat (separation vector)
-    - gravitational mass
-    - ADM mass
-    - baryon mass
-    - lambda values for both masses
-    - ending index of PN (for debugging purposes)
-    - ending index of the match window used for hybrid
-    - numerical starting frequency
-    - shift time
-    - hybridization frequency
+    - Gravitational mass (Msun)
+    - ADM mass (Msun)
+    - Baryon mass (Msun)
+    - Lambda values for both masses
+    - Ending index of PN (for debugging purposes)
+    - Ending index of the match window used for hybrid
+    - Numerical starting frequency (Hz)
+    - Shift time (seconds)
+    - Hybridization frequency (Hz)
