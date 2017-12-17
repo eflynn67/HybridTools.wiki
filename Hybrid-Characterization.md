@@ -8,7 +8,7 @@ Here we give an overview of hybridChar_numerical.py and how to use it to perform
 
 ## What the User Needs to do.
 
-### Hybrids and Comparisons between Analytic and Numerical Simulations
+### Comparisons between Analytic and Numerical Simulations and Hybrid Characteriazation
  If one is interested in analytic and numerical comparisons, initial masses, spins, and tidal coefficients must be set by the simulation. Here is a list of parameters that must be manually set before the script can run with example settings filled in.
 
     PN_names = ['TaylorT2','TaylorT4']
