@@ -78,6 +78,18 @@ For each ij combination the following are written as a .txt file:
 				    np.savetxt(path_name_hybrid + '_hybrid_N3_lev'+str(j+1)+'_d1_flow70_i'+str(int(k))+'.txt',np.transpose([hybrid[0],hybrid[1],hybrid[2]]), delimiter = ' ')
 
 ## Output Files
-hybrid_Char_numerical outputs two things: hybrids and associated hybrid characteristics
+hybrid_Char_numerical outputs two things: hybrids and an associated hybrid characteristics h5 called HybridChars.h5. HybridChars.h5 contains the following data sets:
 
-The current method of characterizing with respect to multiple parameters is crude. Basically just comment in or out the section not needed in the main interpreter.
+    bestFreqRange_approx     Dataset {0}
+    bestFreqRange_sim        Dataset {2980}
+    bestTimeRange_approx     Dataset {0}
+    bestTimeRange_sim        Dataset {2980}
+    freq_slices              Dataset {3829}
+    hybridize_freq           Dataset {100, 2}
+    match_PN_fp              Dataset {3830}
+    match_num_fp             Dataset {3830}
+    shift_times              Dataset {100, 2}
+    tidal_rangeA             Dataset {1}
+    tidal_rangeB             Dataset {1}
+    time_slices              Dataset {3830}
+
