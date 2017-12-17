@@ -1,3 +1,6 @@
+## L2 Norms and LIGO Match Filter Comparisons
+
+## Extrapolation Order Differences
 This is a small script that calculates differences between two hybrids considering the extrapolation order and numerical resolution they were made with. The format presented here is sufficiently general to calculate differences between arbitrary arrays. Using the glob function, multiple data sets can be imported. In this case, extrapolation and resolution directory strings are imported.
 
     N2_dirs = glob.glob('InsertDataDirectoryhere/dataname')
