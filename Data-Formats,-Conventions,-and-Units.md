@@ -6,4 +6,25 @@ Geometric rhOverM polarization data and tOverM time data are converted to SI uni
 HybridTools requires all numerical data to be in format = 1 or format = 2 used by the SXS collaboration. For more details refer to <https://arxiv.org/abs/1703.01076> and <https://arxiv.org/abs/0709.0093v3>
 
 ### Hybrid Waveform Formats
+Currently all hybrids are written using format = 1 with the addition of a few pieces of metadata required for neutron star simulations. This is subject to change as everything is tentative at the moment Below is a complete list of metadata currently being written to all hybrid h5 files:
 
+    - Group that made the hybrid
+    - Format Number (currently format =1)
+    - Approximate Name
+    - Simulation Name
+    - EOS (if applicable)
+    - Lmax = 2 (maximum l value of the spherical harmonics)
+    - eta
+    - lower frequency at 1 Msun
+    - spins
+    - LNhat (angular momentum vector)
+    - nhat (separation vector)
+    - gravitational mass
+    - ADM mass
+    - baryon mass
+    - lambda values for both masses
+    - ending index of PN (for debugging purposes)
+    - ending index of the match window used for hybrid
+    - numerical starting frequency
+    - shift time
+    - hybridization frequency
