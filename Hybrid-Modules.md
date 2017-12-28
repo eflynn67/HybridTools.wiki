@@ -130,7 +130,9 @@ This matches and hybridizes h1 and h2 using a Hann window of length 200 by defau
                h2_tc[0] = beginning time for shift h2
                hh_freq = beginning frequency for h2
 
-### getFormatSXSData(filepath,total_m,delta_t=1.0/4096.0,l=2,m=2,N=4)
+### getFormatSXSData(filepath,total_m,delta_t=1.0/4096.0,l=2,m=2,N=4) OUTDATED
+This function imports an SXS waveform and converts into a format suitable for use with Pycbc waveforms. This is done by importing an SXS waveform and converting to it strain and applying linear interpolation. Default import is the 2-2 mode.
+
     Parameters: 
                1. filepath: path to SXS simulation h5
                2. total_m: scalar, total mass of the system m1 + m2
