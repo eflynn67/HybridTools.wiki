@@ -18,7 +18,7 @@ This is just a more compact version of the PyCBC [[get_td_waveform|https://ligo-
                 11.tidal2: tidal parameter for mass 2 
      
      Returns: tuple (shift_times,PN_wave)    
-     Returns a tuple containing times starting at 0 complex polarization.
+     Returns a tuple containing a time series starting at t=0 (shift_times) and a complex polarization series (PN_wave).
 
 ### Conversions between Geometric Units and SI Units
 Functions to convert from geometric units typically used in numerical simulations
