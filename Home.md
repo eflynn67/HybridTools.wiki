@@ -1,6 +1,6 @@
 ## Gravitational Wave Hybrid Tools
 
-HybridTools is toolkit for constructing and characterizing hybrid gravitational waves using SXS and PyCBC formats. Match and characterization calculations are based on an overlap integral maximization over time and phase. Python multiprocessing utilized in hybridChar_numerical.py and hybrid comparison scripts l2_diff.py and ligo_comp.py. 
+HybridTools is toolkit for constructing and characterizing hybrid gravitational waves using SXS and PyCBC formats. Match and characterization calculations are based on an overlap integral maximization over time and phase. Python multiprocessing utilized in hybridChar_numerical.py and hybrid comparison script ligo_comp.py. 
 
 #### Dependencies
 1) PyCBC version 170902 or later is assumed
