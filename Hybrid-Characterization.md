@@ -56,6 +56,7 @@ Here we give an overview of hybridChar_numerical.py and how to use it to perform
 hybrid_Char_numerical writes two things: a collection of hybrids in standard h5 format (see conventions here) and an associated hybrid characteristics h5 called HybridChars.h5. 
 ### HybridChars.h5 
 HybridChars.h5 contains the following data sets:
+
     bestFreqRange_approx  Dataset: indices of the h1 frequency iterable that produces a match higher than match_lower parameter
     bestFreqRange_sim     Dataset: indices of the h2 frequency iterable that produces a match higher than match_lower parameter
     bestTimeRange_approx  Dataset: indices of the h1 time iterable that produces a match higher than match_lower parameter
