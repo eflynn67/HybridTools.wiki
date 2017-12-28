@@ -26,7 +26,7 @@ Functions to convert from geometric units typically used in numerical simulation
 Converts polarization in geometric rh/M units to strain.
     Parameters:  
                1. polarization: numpy array containing the plus, cross, or complex polarization 
-               2. total_mass: total mass sum m1 + m2
+               2. total_mass: scalar, total mass sum m1 + m2
     Returns: numpy array of the gravitational wave polarization 
 #### tOverM_to_SI(times,total_mass)
 Converts a time series in geometric t/M to time series in seconds
@@ -38,13 +38,13 @@ Converts a time series in geometric t/M to time series in seconds
 Converts polarization in SI unitless rh/M units to strain.
     Parameters:  
                1. polarization: numpy array containing the plus, cross, or complex polarization 
-               2. total_mass: total mass sum m1 + m2
+               2. total_mass: scalar, total mass sum m1 + m2
     Returns: numpy array of the gravitational wave polarization 
 #### SI_to_rOverM(times,total_mass)
 Converts a time series in SI units to time series in geometric t/M
     Parameters:  
                1. times: numpy array containing time series
-               2. total_mass: total mass sum m1 + m2
+               2. total_mass: scalar, total mass sum m1 + m2
     Returns: numpy array of time series in t/M
 
 ### phase_from_polarizations() and frequency_from_polarization() 
@@ -129,6 +129,18 @@ This matches and hybridizes h1 and h2 using a Hann window of length 200 by defau
                hybrid = tuple (hybrid_t, hybrid_hp, hybrid_hc)
                h2_tc[0] = beginning time for shift h2
                hh_freq = beginning frequency for h2
+
+### getFormatSXSData(filepath,total_m,delta_t=1.0/4096.0,l=2,m=2,N=4)
+    Parameters: 
+               1. filepath: path to SXS simulation h5
+               2. total_m: scalar, total mass of the system m1 + m2
+               3. delta_t: time between samples
+               4. l: integer, spherical harmonic integer l
+               5. m: integer, spherical harmonic integer m
+    Returns: tuple, (sim_name,hts,num_wave)
+               1. sim_name: simulation name from parsed h5 file name
+               2. hts: interpolated time series in SI units
+               3. num_wave: interpolated polarization in complex form.
 
 ### Filters match_bpfil, match_lpfil, match_hpfil (h1,h2,order,sample_rate,cutoff)
 All filters have the same parameters. The bandpass filter is centered at 250 Hz by default.  
