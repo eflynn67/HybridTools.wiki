@@ -2,7 +2,7 @@
 This script imports both a family of PN's from LALsim using PyCBC and a family of numerical simulation from a directory. Hybrid characterizations or waveform comparisons are done with respect to the following parameters
 1. Different analytic models (EOB and PN) from PyCBC library. 
 2. Numerical Resolution and Extrapolation Order
-3. Upper and lower bounds in time and frequency domains for both numerical and other approximates
+3. Upper and lower bounds in time and frequency domains for both numerical and analytic models
 
 Here we give an overview of hybridChar_numerical.py and how to use it to perform a characterization or comparison with respect to any combination of these parameters. 
 
@@ -52,44 +52,19 @@ Here we give an overview of hybridChar_numerical.py and how to use it to perform
 * **match_lower**: lower match threshold for constructing hybrids.
 * **num_hybrids**: the number of short hybrids to write to h5.
 
-For each ij combination the following are written as a .txt file:
-
-1. match as a function of ith h1 (PyCBC) and jth h2 (numerical) maximum time bound  
-2. match as a function of ith h1 (PyCBC) and jth h2 (numerical) maximum frequency bound
-3. match as function of ith h1 (PyCBC) and jth h2 (numerical) threshold frequency (optional)
-
-			    #np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'num_wt_d1_flow70_freqrange.txt',np.transpose([best_z[0][:], freq_range[:]]), delimiter = ' '
-			    np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'num_wt_d1_flow70Full.txt',np.transpose([num_z[:], h2_ts[1:]]), delimiter = ' ')
-			    #### Note: numerical phase is usually noisey in the beginning. This noise creates a garbage num_z for the first 500 data points or so
-			    np.savetxt(path_name_data + '_N3_Lev'+str(j+1)+'num_wf_d1_flow70Full.txt',np.transpose([num_z[:np.argmax(h2_fs)], h2_fs[:np.argmax(h2_fs)]]), delimiter = ' ')
-
-(Optional)The next section writes writes a hybrid wave as a .txt file for each ij combination and element in num_iteration.
-
-			    path_name_hybrid = 'Set Hybrid wave output here/'+ PN_models[i][1]  
-                            if not os.path.exists(os.path.dirname(path_name_hybrid)):
-                                    try:
-                                           os.makedirs(os.path.dirname(path_name_hybrid))
-                                    except OSError as exc:  
-                                           if exc.errno != errno.EEXIST:
-                                                    raise
-			    for k in num_iteration:
-				    hybrid = hybridize(h1,h2,h1_ts,h2_ts,0,k,M=300)	
-				    #hybrid_timeseries = (TimeSeries(hybrid[0],delta_t),TimeSeries(hybrid[1],delta_t,),TimeSeries(hybrid[2],delta_t,))
-				    np.savetxt(path_name_hybrid + '_hybrid_N3_lev'+str(j+1)+'_d1_flow70_i'+str(int(k))+'.txt',np.transpose([hybrid[0],hybrid[1],hybrid[2]]), delimiter = ' ')
-
 ## Output Files
-hybrid_Char_numerical outputs two things: hybrids and an associated hybrid characteristics h5 called HybridChars.h5. HybridChars.h5 contains the following data sets:
+hybrid_Char_numerical writes two things: a collection of hybrids in standard h5 format (see conventions here) and an associated hybrid characteristics h5 called HybridChars.h5. HybridChars.h5 contains the following data sets:
 
-    bestFreqRange_approx     Dataset {0}
-    bestFreqRange_sim        Dataset {2980}
-    bestTimeRange_approx     Dataset {0}
-    bestTimeRange_sim        Dataset {2980}
-    freq_slices              Dataset {3829}
-    hybridize_freq           Dataset {100, 2}
-    match_PN_fp              Dataset {3830}
-    match_num_fp             Dataset {3830}
-    shift_times              Dataset {100, 2}
-    tidal_rangeA             Dataset {1}
-    tidal_rangeB             Dataset {1}
-    time_slices              Dataset {3830}
+    bestFreqRange_approx     Dataset {0} - indices of the h1 frequency iterable that produces a match higher than the user set (threshold)
+    bestFreqRange_sim        Dataset {2980} - indices of the h2 frequency iterable that produces a match higher than the user set (threshold) 
+    bestTimeRange_approx     Dataset {0} - indices of the h1 time iterable that produces a match higher than the user set (threshold) 
+    bestTimeRange_sim        Dataset {2980} - indices of the h2 time iterable that produces a match higher than the user set (threshold) 
+    freq_slices              Dataset {3829} - frequency iterable
+    hybridize_freq           Dataset {100, 2} - tuple: frequency at which the h2 waveform begins, h1 time series index number (for ordering) 
+    match_PN_fp              Dataset {3830} - match value for each time_slice/frequency_slice (ordered)
+    match_num_fp             Dataset {3830} - match value for each time_slice/frequency_slice (ordered)
+    shift_times              Dataset {100, 2} - amount of time h2 is shifted to construct the hybrid, h1 time series index number
+    tidal_rangeA             Dataset {1} - array containing tidal coefficients used for mass A
+    tidal_rangeB             Dataset {1} - array containing tidal coefficients used for mass B 
+    time_slices              Dataset {3830} - time iterable 
 
