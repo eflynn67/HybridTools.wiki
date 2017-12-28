@@ -45,7 +45,7 @@ Here we give an overview of hybridChar_numerical.py and how to use it to perform
 * **delta_star_index**: is the increment step for the iteration. 
 * **type**: The simulation type (BNS, BBH, BH-NS, etc) used for hybrid metadata. 
 * **sim_name*: Name of the simulation used for hybrid metadata.  
-* **f_low**: lower frequency for PN model
+* **f_low**: lower frequency for analytic model used in characterization analysis. Ideally this should be a high starting frequency as to keep the waveforms short enough so that computation times aren't large
 * **f_long_low**: lower frequency for the construction of a long hybrid.
 * **distance**: Observer distance in Mpcs
 * **inclination**: angle from the central axis of the inspiral.
@@ -71,3 +71,5 @@ HybridChars.h5 contains the following data sets:
     time_slices           Dataset: time iterable 
 
 ## Hybrids
+
+Currently there are two different types of hybrids that are part of the output files. One is a short (ie high starting frequency defined by f_low) hybrid used for hybrid characterization purposes and a single long hybrid which is the final waveform resulting from marginalizing over analytical models, resolutions and extrapolation orders, and the match window. The number of short hybrids is dictated by the parameter num_hybrids. All hybrid waveforms are written in the numerical format defined by Schmidt 
