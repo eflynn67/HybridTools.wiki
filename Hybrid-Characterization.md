@@ -55,10 +55,10 @@ Here we give an overview of hybridChar_numerical.py and how to use it to perform
 ## Output Files
 hybrid_Char_numerical writes two things: a collection of hybrids in standard h5 format (see conventions here) and an associated hybrid characteristics h5 called HybridChars.h5. HybridChars.h5 contains the following data sets:
 
-    bestFreqRange_approx  Dataset: indices of the h1 frequency iterable that produces a match higher than the user set (threshold)
-    bestFreqRange_sim     Dataset: indices of the h2 frequency iterable that produces a match higher than the user set (threshold) 
-    bestTimeRange_approx  Dataset: indices of the h1 time iterable that produces a match higher than the user set (threshold) 
-    bestTimeRange_sim     Dataset: indices of the h2 time iterable that produces a match higher than the user set (threshold) 
+    bestFreqRange_approx  Dataset: indices of the h1 frequency iterable that produces a match higher than match_lower parameter
+    bestFreqRange_sim     Dataset: indices of the h2 frequency iterable that produces a match higher than match_lower parameter
+    bestTimeRange_approx  Dataset: indices of the h1 time iterable that produces a match higher than match_lower parameter
+    bestTimeRange_sim     Dataset: indices of the h2 time iterable that produces a match higher than match_lower parameter
     freq_slices           Dataset: frequency iterable
     hybridize_freq        Dataset: tuples with frequency at which the h2 waveform begins, h1 time series index number (for ordering) 
     match_PN_fp           Dataset: match value for each h1 time_slice/frequency_slice (more details here)
