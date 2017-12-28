@@ -1,26 +1,54 @@
 ## hybridmodules.py Documentation
-Below are all the of the modules used in the hybrid_Charv2.py and hybrid2.py scripts. Here we provide a basic overview of what each module does. 
+Below are all the of the modules used in the hybridChar_numerical.py and comparison scripts. Here we provide a basic overview of what each module does. 
 
-### getPN('name',m1,m2,f_low,distance,delta_t,sAx,sAy,sAz,sBx,sBy,sBz,inclination)
-This is just a more compact version of the PyCBC [[get_td_waveform|https://ligo-cbc.github.io/pycbc/latest/html/pycbc.waveform.html?highlight=get%20td%20waveform#pycbc.waveform.waveform.get_td_waveform]] returning a 2-2 mode time series.
+### getPN(name,m1=10.0,m2=10.0,f_low=50.0,distance=1,delta_t=1.0/4096.0,sAx=0,sAy=0,sAz=0,sBx=0,sBy=0,sBz=0,inclination=0,tidal1=0,tidal2=0)
+This is just a more compact version of the PyCBC [[get_td_waveform|https://ligo-cbc.github.io/pycbc/latest/html/pycbc.waveform.html?highlight=get%20td%20waveform#pycbc.waveform.waveform.get_td_waveform]] returning a time shifted waveform starting at t=0.
 
     Parameters:  
                 1. name: String of the approximate  
-                2. m1: mass of object 1  
-                3. m2: mass of object 2  
-                4. f_low: starting frequency   
-                5. distance: observer distance  
-                6. delta_t: time between samples  
+                2. m1: mass of object 1 (default is 10 Msun)
+                3. m2: mass of object 2 (default is 10 Msun)
+                4. f_low: starting frequency  (Hz)
+                5. distance: observer distance  (Mpc) 
+                6. delta_t: time between samples  (Seconds)
                 7. sAx,sAy,sAz: spin of mass 1 in the x,y,z directions respectively   
                 8. sBx,sBy,sBz: spin of mass 2 in the x,y,z directions respectively  
                 9. inclination: (radians) defined as the angle between the total angular momentum J and the line-of-sight  
+                10.tidal1: tidal parameter for mass 1
+                11.tidal2: tidal parameter for mass 2 
      
      Returns: tuple (shift_times,PN_wave)    
-     Returns a tuple containing times starting at 0 and a 2-2 mode polarization.
+     Returns a tuple containing times starting at 0 complex polarization.
 
+### Conversions between Geometric Units and SI Units
+Functions to convert from geometric units typically used in numerical simulations
+#### rhOverM_to_SI(polarization,total_mass)
+Converts polarization in geometric rh/M units to strain.
+    Parameters:  
+               1. polarization: numpy array containing the plus, cross, or complex polarization 
+               2. total_mass: total mass sum m1 + m2
+    Returns: numpy array of the gravitational wave polarization 
+#### def tOverM_to_SI(times,total_mass)
+Converts a time series in geometric t/M to time series in seconds
+    Parameters:  
+               1. times: numpy array containing time series
+               2. total_mass: total mass sum m1 + m2
+    Returns: numpy array of time series in seconds
+#### def SI_to_rhOverM(polarization,total_mass)
+Converts polarization in SI unitless rh/M units to strain.
+    Parameters:  
+               1. polarization: numpy array containing the plus, cross, or complex polarization 
+               2. total_mass: total mass sum m1 + m2
+    Returns: numpy array of the gravitational wave polarization 
+#### def SI_to_rOverM(times,total_mass)
+Converts a time series in SI units to time series in geometric t/M
+    Parameters:  
+               1. times: numpy array containing time series
+               2. total_mass: total mass sum m1 + m2
+    Returns: numpy array of time series in t/M
 
 ### phase_from_polarizations() and frequency_from_polarization() 
-These are very similar to the functions found in PyCBC. Only difference is both functions return np.arrays rather than arrays in the PyCBC TimeSeries format.
+These are very similar to the functions found in PyCBC. Only difference is both functions return np.arrays rather than a PyCBC TimeSeries.
 
 #### m_phase_from_polarizations(hp,hc,remove_start_phase=True)
     Parameters:  
@@ -33,6 +61,7 @@ These are very similar to the functions found in PyCBC. Only difference is both 
                2. hc: numpy array containing the cross polarization of the gravitational waveform
 	       3. delta_t: numpy array containing sample times
     Returns: Numpy array containing the gravitational wave frequency series 
+
 
 ### matchfft(h1,h2)
 This is just a simple normalized cross-correlation using fft.
