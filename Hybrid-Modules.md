@@ -24,24 +24,31 @@ This is just a more compact version of the PyCBC [[get_td_waveform|https://ligo-
 Functions to convert from geometric units typically used in numerical simulations
 #### rhOverM_to_SI(polarization,total_mass)
 Converts polarization in geometric rh/M units to strain.
+
     Parameters:  
                1. polarization: numpy array containing the plus, cross, or complex polarization 
                2. total_mass: scalar, total mass sum m1 + m2
     Returns: numpy array of the gravitational wave polarization 
+
 #### tOverM_to_SI(times,total_mass)
 Converts a time series in geometric t/M to time series in seconds
+
     Parameters:  
                1. times: numpy array containing time series
                2. total_mass: total mass sum m1 + m2
     Returns: numpy array of time series in seconds
+
 #### def SI_to_rhOverM(polarization,total_mass)
 Converts polarization in SI unitless rh/M units to strain.
+
     Parameters:  
                1. polarization: numpy array containing the plus, cross, or complex polarization 
                2. total_mass: scalar, total mass sum m1 + m2
     Returns: numpy array of the gravitational wave polarization 
+
 #### SI_to_rOverM(times,total_mass)
 Converts a time series in SI units to time series in geometric t/M
+
     Parameters:  
                1. times: numpy array containing time series
                2. total_mass: scalar, total mass sum m1 + m2
