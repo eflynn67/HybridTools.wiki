@@ -28,7 +28,7 @@ Converts polarization in geometric rh/M units to strain.
                1. polarization: numpy array containing the plus, cross, or complex polarization 
                2. total_mass: total mass sum m1 + m2
     Returns: numpy array of the gravitational wave polarization 
-#### def tOverM_to_SI(times,total_mass)
+#### tOverM_to_SI(times,total_mass)
 Converts a time series in geometric t/M to time series in seconds
     Parameters:  
                1. times: numpy array containing time series
@@ -40,7 +40,7 @@ Converts polarization in SI unitless rh/M units to strain.
                1. polarization: numpy array containing the plus, cross, or complex polarization 
                2. total_mass: total mass sum m1 + m2
     Returns: numpy array of the gravitational wave polarization 
-#### def SI_to_rOverM(times,total_mass)
+#### SI_to_rOverM(times,total_mass)
 Converts a time series in SI units to time series in geometric t/M
     Parameters:  
                1. times: numpy array containing time series
@@ -128,27 +128,7 @@ This matches and hybridizes h1 and h2 using a Hann window of length 200 by defau
                h2_tc = shifted time values for h2
                hybrid = tuple (hybrid_t, hybrid_hp, hybrid_hc)
                h2_tc[0] = beginning time for shift h2
-               hh_freq = frequency h2 was hybridized at
-
-### SI units to NINJA Units 
-This just converts time and amplitude data from SI units to NINJA units 
-
-####  SItoNinjaTime(x):
-Time conversion: a*M * G/c^3 where M is in solar masses where a is some integer
-   
-    Parameters: 
-               1. h1: Numpy array containing complex waveform hp1 + j*hc1
-    Returns: Numpy array 
-    Time array in NINJA units
-
-####  SItoNinjah(h):
-Amp conversion: 1M = (1 megaparsec) * c^3/G in solar masses (r is in terms of solar masses)
-The h_conversion is of the form M_tot/1mpc
-  
-    Parameters: 
-               1. h1: Numpy array containing complex waveform hp1 + j*hc1
-    Returns: Numpy array 
-    Time array in NINJA units
+               hh_freq = beginning frequency for h2
 
 ### Filters match_bpfil, match_lpfil, match_hpfil (h1,h2,order,sample_rate,cutoff)
 All filters have the same parameters. The bandpass filter is centered at 250 Hz by default.  
@@ -161,7 +141,3 @@ All filters have the same parameters. The bandpass filter is centered at 250 Hz 
                5. cutoff (bp only): scalar, sets cutoff for a symmetric bandpass filter centered at a default 250 Hz  
     Returns: np.array  
     Returns a filtered gravitational wave
-    
-
-
-	
