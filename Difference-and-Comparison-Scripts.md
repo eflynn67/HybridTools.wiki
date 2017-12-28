@@ -1,5 +1,5 @@
 ## L2 Norms and LIGO Match Filter Comparisons
-ligo_comp.py is a comparison script that calculates standard L2 norms and LIGO match filter inner products found in Pycbc. This piece of code is currently configured to compare hybrid models written in the format as defined by hybridChar_numerical.py though it can be reconfigured to work with analytic models found in Pycbc or numerical simulations in the numerical injection format defined by [[Schmidt et al.|https://arxiv.org/abs/1703.01076]] shown below.
+ligo_comp.py is a comparison script that calculates standard L2 norms and LIGO match filter inner products found in Pycbc. This piece of code is currently configured to compare hybrid models written in the format defined by [[hybridChar_numerical.py|https://github.com/eflynn67/HybridTools/wiki/Hybrid-Characterization#output-files]]. It can also be reconfigured to work with analytic models found in Pycbc or numerical simulations in the numerical injection format defined by [[Schmidt et al.|https://arxiv.org/abs/1703.01076]] as we show below.
 ### Hybrid Comparisons
 
 ### Analytic Pycbc Comparisons
