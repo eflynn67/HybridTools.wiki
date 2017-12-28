@@ -1,6 +1,13 @@
 ## L2 Norms and LIGO Match Filter Comparisons
 ligo_comp.py is a comparison script that calculates standard L2 norms and LIGO match filter inner products found in Pycbc. This piece of code is currently configured to compare hybrid models written in the format defined by [[hybridChar_numerical.py|https://github.com/eflynn67/HybridTools/wiki/Hybrid-Characterization#output-files]]. It can also be reconfigured to work with analytic models found in Pycbc or numerical simulations in the numerical injection format defined by [[Schmidt et al.|https://arxiv.org/abs/1703.01076]] as we show below.
+
+KNOWN PROBLEM: The Pycbc match function seems to be recreating an fft plan every time a match calculation is made resulting in extended compute time. Only solution at the moment is to consider smaller set of waveforms (typically ~50). Compute time is usual about 3-4 hours with 12 processors enabled depending on the length of the gravitational waves.  
 ### Hybrid Comparisons
+The short hybrids from hybridChar_numerical.py can be used to make cross comparisons between hybrids constructed with different parameter settings. This is useful for determining significant hybrid construction parameters
+
+#### User Input 
+
+#### Output Files
 
 ### Analytic Pycbc Comparisons
 
