@@ -72,4 +72,4 @@ HybridChars.h5 contains the following data sets:
 
 ## Hybrids
 
-Currently there are two different types of hybrids that are part of the output files. One is a short (ie high starting frequency defined by f_low) hybrid used for hybrid characterization purposes and a single long hybrid which is the final waveform resulting from marginalizing over analytical models, resolutions and extrapolation orders, and the match window. The number of short hybrids is dictated by the parameter num_hybrids. All hybrid waveforms are written in the numerical format defined by Schmidt 
+Currently there are two different types of hybrids that are part of the output files. One is a short (ie high starting frequency defined by f_low) hybrid used for hybrid characterization purposes and a single long hybrid which is the final waveform resulting from marginalizing over analytical models, resolutions and extrapolation orders, and the match window. The number of short hybrids is dictated by the parameter num_hybrids. All hybrid waveforms are written in the numerical format defined by [[Schmidt et. al |https://arxiv.org/abs/1703.01076]]
