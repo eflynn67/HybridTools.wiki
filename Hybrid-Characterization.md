@@ -70,6 +70,16 @@ HybridChars.h5 contains the following data sets:
     tidal_rangeB          Dataset: tidal coefficients used for mass B 
     time_slices           Dataset: time iterable 
 
-## Hybrids
+### Hybrids
 
-Currently there are two different types of hybrids that are part of the output files. One is a short (ie high starting frequency defined by f_low) hybrid used for hybrid characterization purposes and a single long hybrid which is the final waveform resulting from marginalizing over analytical models, resolutions and extrapolation orders, and the match window. The number of short hybrids is dictated by the parameter num_hybrids. All hybrid waveforms are written in the numerical format defined by [[Schmidt et. al |https://arxiv.org/abs/1703.01076]]
+Currently there are two different types of hybrids that are part of the output files. 
+
+1. A short (ie high starting frequency defined by f_low) hybrid used for hybrid characterization purposes. The number of short hybrids is dictated by the parameter num_hybrids.
+2. A single long hybrid which is the final waveform resulting from marginalizing over analytical models, resolutions and extrapolation orders, and the match window. 
+
+All hybrid waveforms are written in the h5 numerical format defined by [[Schmidt et al.|https://arxiv.org/abs/1703.01076]].
+
+#### Short Hybrids
+
+
+#### Long (Marginalized) Hybrid
