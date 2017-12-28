@@ -1,6 +1,12 @@
 ## L2 Norms and LIGO Match Filter Comparisons
+ligo_comp.py is a comparison script that calculates standard L2 norms and LIGO match filter inner products found in Pycbc. This piece of code is currently configured to compare hybrid models written in the format as defined by hybridChar_numerical.py though it can be reconfigured to work with analytic models found in Pycbc or numerical simulations in the numerical injection format defined by [[Schmidt et al.|https://arxiv.org/abs/1703.01076]] shown below.
+### Hybrid Comparisons
 
-## Extrapolation Order Differences
+### Analytic Pycbc Comparisons
+
+### Simulation Comparions
+
+## Extrapolation Order Differences (documentation needs updating)
 order_diff.py is a small script that calculates differences between two hybrids considering the extrapolation order and numerical resolution they were made with. The format presented here is sufficiently general to calculate differences between arbitrary arrays. Using the glob function, multiple data sets can be imported. In this case, extrapolation and resolution directory strings are imported.
 
     N2_dirs = glob.glob('InsertDataDirectoryhere/dataname')
