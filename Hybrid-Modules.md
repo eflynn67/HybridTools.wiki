@@ -28,7 +28,7 @@ Converts polarization in geometric rh/M units to strain.
     Parameters:  
                1. polarization: numpy array containing the plus, cross, or complex polarization 
                2. total_mass: scalar, total mass sum m1 + m2
-    Returns: numpy array of the gravitational wave polarization 
+    Returns: numpy array, gravitational wave polarization 
 
 #### tOverM_to_SI(times,total_mass)
 Converts a time series in geometric t/M to time series in seconds
@@ -36,7 +36,7 @@ Converts a time series in geometric t/M to time series in seconds
     Parameters:  
                1. times: numpy array containing time series
                2. total_mass: total mass sum m1 + m2
-    Returns: numpy array of time series in seconds
+    Returns: numpy array, time series in seconds
 
 #### def SI_to_rhOverM(polarization,total_mass)
 Converts polarization in SI unitless rh/M units to strain.
@@ -44,7 +44,7 @@ Converts polarization in SI unitless rh/M units to strain.
     Parameters:  
                1. polarization: numpy array containing the plus, cross, or complex polarization 
                2. total_mass: scalar, total mass sum m1 + m2
-    Returns: numpy array of the gravitational wave polarization 
+    Returns: numpy array, gravitational wave polarization 
 
 #### SI_to_rOverM(times,total_mass)
 Converts a time series in SI units to time series in geometric t/M
@@ -52,23 +52,25 @@ Converts a time series in SI units to time series in geometric t/M
     Parameters:  
                1. times: numpy array containing time series
                2. total_mass: scalar, total mass sum m1 + m2
-    Returns: numpy array of time series in t/M
+    Returns: numpy array, time series in t/M
 
 ### phase_from_polarizations() and frequency_from_polarization() 
 These are very similar to the functions found in PyCBC. Only difference is both functions return np.arrays rather than a PyCBC TimeSeries.
 
 #### m_phase_from_polarizations(hp,hc,remove_start_phase=True)
+    
     Parameters:  
                1. hp: numpy array containing the plus polarization of the gravitational waveform
                2. hc: numpy array containing the cross polarization of the gravitational waveform
     Returns: Numpy array of the gravitational wave phase 
+
 #### m_frequency_from_polarizations(hp,hc,delta_t):
+    
     Parameters:  
                1. hp: numpy array containing the plus polarization of the gravitational waveform
                2. hc: numpy array containing the cross polarization of the gravitational waveform
 	       3. delta_t: numpy array containing sample times
     Returns: Numpy array containing the gravitational wave frequency series 
-
 
 ### matchfft(h1,h2)
 This is just a simple normalized cross-correlation using fft.
